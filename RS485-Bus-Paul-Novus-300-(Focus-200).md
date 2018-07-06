@@ -19,14 +19,16 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 |87| ?| ?|01 01 87 83 47 6a 00 ee b0|?|Length=4.Byte-0x80|
 
 ##Command 85
+
 Data Length 13 and 21 has 4 or 5 Blocks:
+
 |Header?|Subcommand|Block 1|Block 2|Block 3|Block 4|Block 5|Other|
 |---|---|---|---|---|---|---|---|
 |01 00 85 13 94 ef                       |44 00 a9 |81 00 af 00  |82 00 bd 00  |83 00 ff 00  |84 00 ff 00|
 |01 00 85 21 1a 5f 26 00 18 0f 1a 00 00  |44 00 a8 |81 00 af 00  |82 00 b9 00  |83 00 ff 00  |84 00 ff 00  |85 00 14 0f 1a 00 00|
 
 The Blocks nummerates the ventilators 1-4 (5?) 81-0x80=1
-And the 2nd Byte after the number is the percantage running level: 0af
+And the 2nd Byte after the number is the percantage running level: 0xaf=175 --> 175/2,55=68,62 %
 
 ##Checksum
 2. Byte changed and Checksum changed:
