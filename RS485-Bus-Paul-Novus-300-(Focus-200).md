@@ -12,7 +12,7 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 |80|11| 5|01 05 80 05 65 4b 00 00 00 00 00|Address broadcast request|The address in byte 1+2 is not the source address, its the target address|
 |81|24|12|01 01 81 12 3e 37 00 00 01 07 01 8f 00 45 54 41 30 30 33 36 45 32 39 41|Address broadcast answer|The data contains the S/N, firmware version etc. (e.g.: .......ETA0036E29A)|
 |82| ? |
-|83| 6| 0|01 00 83 00 7f 38|?| |
+|83| 6| 0|01 00 83 00 7f 38|Broadcast request to get 85er answer from every slave?| |
 |84| 6| 0 |01 04 84 00 28 7d|I'm alive| |
 |85|nn|nn|01 00 85 3f 56 51 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 06 00 00 07 00 00 08 00 00 0a 00 83 54 65 6d 70 46 72 6f 6d 42 75 53 44 45 46 52 0b 00 04 16 06 12 0c 00 39 02 16 0f 00 00|Status? / Set ventilation level|6. Byte Subcommand? (26 / 44)|
 |86| ?|
