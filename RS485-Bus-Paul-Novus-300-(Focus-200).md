@@ -14,9 +14,19 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 |82| ? |
 |83| 6| 0|01 00 83 00 7f 38|?| |
 |84| 6| 0 |01 04 84 00 28 7d|I'm alive| |
-|85|nn|nn|01 00 85 3f 56 51 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 06 00 00 07 00 00 08 00 00 0a 00 83 54 65 6d 70 46 72 6f 6d 42 75 53 44 45 46 52 0b 00 04 16 06 12 0c 00 39 02 16 0f 00 00|Status? / Set ventilation level|6. Byte Subcommand?|
+|85|nn|nn|01 00 85 3f 56 51 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 06 00 00 07 00 00 08 00 00 0a 00 83 54 65 6d 70 46 72 6f 6d 42 75 53 44 45 46 52 0b 00 04 16 06 12 0c 00 39 02 16 0f 00 00|Status? / Set ventilation level|6. Byte Subcommand? (26 / 44)|
 |86| ?|
 |87| ?| ?|01 01 87 83 47 6a 00 ee b0|?|Length=4.Byte-0x80|
+
+##Command 85
+Data Length 13 and 21 has 4 or 5 Blocks:
+|Header?|Subcommand|Block 1|Block 2|Block 3|Block 4|Block 5|Other|
+|---|---|---|---|---|---|---|---|
+|01 00 85 13 94 ef                       |44 00 a9 |81 00 af 00  |82 00 bd 00  |83 00 ff 00  |84 00 ff 00|
+|01 00 85 21 1a 5f 26 00 18 0f 1a 00 00  |44 00 a8 |81 00 af 00  |82 00 b9 00  |83 00 ff 00  |84 00 ff 00  |85 00 14 0f 1a 00 00|
+
+The Blocks nummerates the ventilators 1-4 (5?) 81-0x80=1
+And the 2nd Byte after the number is the percantage running level: 0af
 
 ##Checksum
 2. Byte changed and Checksum changed:
