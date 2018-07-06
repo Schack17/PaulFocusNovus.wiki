@@ -2,7 +2,7 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 ## Package Format
 |Byte No.|1+2|3|4|5+6|7-31|
 |---|---|---|---|---|---|
-|Description|2 Source Address|Command|Data Length (except CMD 87!)|2 Checksum|n Data|
+|Description|2 Source Address|Command|n or n-0x80=Data Length|2 Checksum|n Data|
 |Example|01 02|80|05|7d 8c|00 00 00 00 00|
 
 ## Commands
@@ -16,7 +16,7 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 |84| 6| 0 |01 04 84 00 28 7d|I'm alive| |
 |85|nn|nn|01 00 85 3f 56 51 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 06 00 00 07 00 00 08 00 00 0a 00 83 54 65 6d 70 46 72 6f 6d 42 75 53 44 45 46 52 0b 00 04 16 06 12 0c 00 39 02 16 0f 00 00|Status? / Set ventilation level|6. Byte Subcommand?|
 |86| ?|
-|87| ?| ?|01 01 87 83 47 6a 00 ee b0|?|The 4. byte is not the length!|
+|87| ?| ?|01 01 87 83 47 6a 00 ee b0|?|Length=4.Byte-0x80|
 
 ##Checksum
 2. Byte changed and Checksum changed:
