@@ -18,10 +18,8 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 |86| ?|
 |87| ?| ?|01 01 87 83 47 6a 00 ee b0|?|Length=4.Byte-0x80|
 
-##Command 85
-
+## Command 85
 Data Length 13 and 21 has 4 or 5 Blocks:
-
 |Header?|Subcommand|Block 1|Block 2|Block 3|Block 4|Block 5|Other|
 |---|---|---|---|---|---|---|---|
 |01 00 85 13 94 ef                       |44 00 a9 |81 00 af 00  |82 00 bd 00  |83 00 ff 00  |84 00 ff 00|
@@ -30,15 +28,29 @@ Data Length 13 and 21 has 4 or 5 Blocks:
 The Blocks nummerates the ventilators 1-4 (5?) 81-0x80=1
 And the 2nd Byte after the number is the percantage running level: 0xaf=175 --> 175/2,55=68,62 %
 
-##Checksum
+## Checksum
 2. Byte changed and Checksum changed:
 01 02 80 05 7d 8c 00 00 00 00 00
 01 03 80 05 ae cb 00 00 00 00 00
-01 04 80 05 b6 0c 00 00 00 00 00
-01 05 80 05 65 4b 00 00 00 00 00
-01 06 80 05 10 83 00 00 00 00 00
-01 07 80 05 c3 c4 00 00 00 00 00
-01 08 80 05 01 1d 00 00 00 00 00
+Calculation in python:
+`def crc16_ccitt(crc, data):
+    msb = crc >> 8
+    lsb = crc & 255
+    for c in data:
+        # x = ord(c) ^ msb
+        x = c ^ msb
+        x ^= (x >> 4)
+        msb = (lsb ^ (x >> 3) ^ (x << 4)) & 255
+        lsb = (x ^ (x << 5)) & 255
+    return (msb << 8) + lsb
+
+def novus_crc(data):
+    # '3254' --> '0xcb6' --> 'b6 0c'
+    crc = crc16_ccitt(0, data)
+    return [int(formatLeadingZero(hex(crc)[-2:]), 16), int(formatLeadingZero(hex(crc)[2:][:-2]), 16)]
+`
+
+
 
 ## Known Addresses
 |Address|Name|
