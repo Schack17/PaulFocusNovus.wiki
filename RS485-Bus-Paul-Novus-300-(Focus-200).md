@@ -20,6 +20,7 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 
 ## Command 85
 Data Length 13 and 21 has 4 or 5 Blocks:
+
 |Header?|Subcommand|Block 1|Block 2|Block 3|Block 4|Block 5|Other|
 |---|---|---|---|---|---|---|---|
 |01 00 85 13 94 ef                       |44 00 a9 |81 00 af 00  |82 00 bd 00  |83 00 ff 00  |84 00 ff 00|
@@ -32,7 +33,8 @@ And the 2nd Byte after the number is the percantage running level: 0xaf=175 --> 
 2. Byte changed and Checksum changed:
 01 02 80 05 7d 8c 00 00 00 00 00
 01 03 80 05 ae cb 00 00 00 00 00
-Calculation in python:
+
+### Calculation in python:
 `def crc16_ccitt(crc, data):
     msb = crc >> 8
     lsb = crc & 255
