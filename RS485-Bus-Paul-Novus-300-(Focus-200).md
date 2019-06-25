@@ -8,7 +8,7 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 ## Commands
 |Command|Length|Data Length|Example|Name|Comment|
 |---|---|---|---|---|---|
-|00|20|14|00 00 00 0e 7b 01 01 00 05 17 06 12 02 00 37 25 13 04 00 00|Timer: Runtime or current time, 7=?(01), 8=?(00), 9=Weekday (Mo=0), 10=Monthday, 11=Month, 12=Year, 13=?(02), 14=?(00), 15=Second, 16=Minute, 17=Hour, 18=?(04), 19=?(00), 20=?(00)|No address and no command id!|
+|00|20|14|00 00 00 0e 7b 01 01 00 05 17 06 12 02 00 37 25 13 04 00 00|7=?(01), 8=?(00), 9=Weekday (Mo=0), 10=Monthday, 11=Month, 12=Year, 13=?(02), 14=?(00), 15=Second, 16=Minute, 17=Hour, 18=?(04), 19=?(00), 20=?(00)|Timer: current time No address and no command id!|
 |80|11| 5|01 05 80 05 65 4b 00 00 00 00 00|Address broadcast request|The address in byte 1+2 is not the source address, its the target address|
 |81|6/24|0/18|01 01 81 12 3e 37 00 00 01 07 01 8f 00 45 54 41 30 30 33 36 45 32 39 41|Address broadcast answer|The data contains the Bus Version (01 07 01), S/N, firmware version etc. (e.g.: .......ETA0036E29A)|
 |82| ? |
