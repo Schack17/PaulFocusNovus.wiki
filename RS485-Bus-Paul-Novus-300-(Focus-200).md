@@ -6,17 +6,21 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 |Example|01 02|80|05|7d 8c|00 00 00 00 00|
 
 ## Commands
-|Command|Length|Data Length|Example|Name|Comment|
-|---|---|---|---|---|---|
-|00|20|14|00 00 00 0e 7b 01 01 00 05 17 06 12 02 00 37 25 13 04 00 00|7=?(01), 8=?(00), 9=Weekday (Mo=0), 10=Monthday, 11=Month, 12=Year, 13=?(02), 14=?(00), 15=Second, 16=Minute, 17=Hour, 18=?(04), 19=?(00), 20=?(00)|Timer: current time No address and no command id!|
-|80|11| 5|01 05 80 05 65 4b 00 00 00 00 00|Address broadcast request|The address in byte 1+2 is not the source address, its the target address|
-|81|6/24|0/18|01 01 81 12 3e 37 00 00 01 07 01 8f 00 45 54 41 30 30 33 36 45 32 39 41|Address broadcast answer|The data contains the Bus Version (01 07 01), S/N, firmware version etc. (e.g.: .......ETA0036E29A)|
-|82| ? |
-|83| 6| 0|01 00 83 00 7f 38|Broadcast request to get 85er answer from every slave?| |
-|84| 6| 0 |01 04 84 00 28 7d|I'm alive| |
-|85|nn|nn|01 00 85 3f 56 51 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 06 00 00 07 00 00 08 00 00 0a 00 83 54 65 6d 70 46 72 6f 6d 42 75 53 44 45 46 52 0b 00 04 16 06 12 0c 00 39 02 16 0f 00 00|Status? / Set ventilation level|6. Byte Subcommand? (26 / 44)|
-|86| ?|
-|87| ?| ?|01 01 87 83 47 6a 00 ee b0|?|Length=4.Byte-0x80|
+|Command|Length|Data Length|Timing (every ms)|Example|Name|Comment|
+|---|---|---|---|---|---|---|
+|00|20|14|5000|00 00 00 0e 7b 01 01 00 05 17 06 12 02 00 37 25 13 04 00 00|7=?(01), 8=?(00), 9=Weekday (Mo=0), 10=Monthday, 11=Month, 12=Year, 13=?(02), 14=?(00), 15=Second, 16=Minute, 17=Hour, 18=?(04), 19=?(00), 20=?(00)|Timer: current time No address and no command id!|
+|80|11| 5|?|01 05 80 05 65 4b 00 00 00 00 00|Address broadcast request|The address in byte 1+2 is not the source address, its the target address|
+|81|6/24|0/18|?|01 01 81 12 3e 37 00 00 01 07 01 8f 00 45 54 41 30 30 33 36 45 32 39 41|Address broadcast answer|The data contains the Bus Version (01 07 01), S/N, firmware version etc. (e.g.: .......ETA0036E29A)|
+|82| ? | |?|
+|83| 6| 0|?|01 00 83 00 7f 38|Broadcast request to get 85er answer from every slave?| |
+|84| 6| 0 |~100|01 04 84 00 28 7d|I'm alive| |
+|85| 9| 3|5000|01 00 85 03 ba 9b **08** 00 **01**|Ping?| |
+|  |  |  |100|01 00 85 03 b9 b6 **1a** 00 **??**|Bypass State?|6.Byte: 01=off, , 0d=closed, 1d=opened|
+|  |  |  |   |01 00 85 03 03 5a **90** 00 **00**|Ping?| |
+|  |  |  |   |01 00 85 03 29 33 **1d** 00 **01**|Ping?| |
+|85|10/25|nn|?|01 00 85 3f 56 51 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 06 00 00 07 00 00 08 00 00 0a 00 83 54 65 6d 70 46 72 6f 6d 42 75 53 44 45 46 52 0b 00 04 16 06 12 0c 00 39 02 16 0f 00 00|Status? / Set ventilation level|6. Byte Subcommand? (26 / 44)|
+|86| ?| |?|
+|87| ?| ?|?|01 01 87 83 47 6a 00 ee b0|?|Length=4.Byte-0x80|
 
 ## Command 85
 Data Length 13 and 21 has 4 or 5 Blocks:
