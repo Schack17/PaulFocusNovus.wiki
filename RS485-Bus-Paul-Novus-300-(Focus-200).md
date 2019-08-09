@@ -32,12 +32,17 @@ Data Length 13 and 21 has 4 or 5 Blocks:
 |01 00 85 21 1a 5f 26 00 18 0f 1a 00 00  |44 00 a8 |81 00 af 00  |82 00 b9 00  |83 00 ff 00  |84 00 ff 00  |85 00 14 0f 1a 00 00|
 
 The Blocks nummerates the temperatures T1-4 (5?) 81-0x80=1
+
+
 |Temperature|Id for Device Version left|Id for Device Version right|
+|---|---|---|
 |Outdoor - House in after defroster|T1|T2|
 |Incoming air - rooms in|T2|T1|
 |Indoor / Outgoing air - rooms out|T3|T4|
 |Outgoing air - house out|T4|T3|
+
 And the 3. and 4. Byte after the number is the temperature: 0x04 0x01=26.0
+
 Calc: (b[3] << 8 | b[2]) / 10.0
 
 ## Checksum
