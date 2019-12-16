@@ -20,6 +20,7 @@ The Paul Bus is a serial RS485 with 9 Bits (yes 9 - not 8! see [knx-user-forum.d
 |  |  |  |   |01 00 85 03 29 33 **1d** 00 **01**|Ping?| |
 |85|10| 4|???|01 00 85 04 nn nn 55 00 **00-0a** 00|Ping?| |
 |85|25/32|nn|?|01 00 85 3f 56 51 00 00 00 00 00 03 00 00 00 00 00 00 00 00 00 00 00 00 05 00 00 00 06 00 00 07 00 00 08 00 00 0a 00 83 54 65 6d 70 46 72 6f 6d 42 75 53 44 45 46 52 0b 00 04 16 06 12 0c 00 39 02 16 0f 00 00|Status? / Set ventilation level|6. Byte Subcommand? (26 / 44)|
+|85|39|nn|?|01 00 85 21 f3 b5 26 00 38 09 c3 00 01 44 00 5e 81 00 c3 00 82 00 50 00 83 00 c8 00 84 00 73 00 85 00 36 0d ae 00 01|Status|Last Byte Bypass? 0=open, 1=closed|
 |86| ?| |?|
 |87| ?| ?|?|01 01 87 83 47 6a 00 ee b0|?|Length=4.Byte-0x80|
 
