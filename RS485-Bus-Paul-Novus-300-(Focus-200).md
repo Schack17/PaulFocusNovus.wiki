@@ -29,7 +29,7 @@ Data Length 13 and 21 has 4 or 5 Blocks:
 |Header?|Subcommand|Block 1|Block 2|Block 3|Block 4|Block 5|Other|
 |---|---|---|---|---|---|---|---|
 |01 00 85 13 94 ef                       |44 00 a9 |81 00 af 00  |82 00 bd 00  |83 00 ff 00  |84 00 ff 00|
-|01 00 85 21 1a 5f 26 00 18 0f 1a 00 00  |44 00 a8 |81 00 af 00  |82 00 b9 00  |83 00 ff 00  |84 00 ff 00  |85 00 14 0f 1a 00 00|
+|01 00 85 21 1a 5f 26 00 18 0f 1a 00 00  |44 00 a8 |81 00 af 00  |82 00 b9 00  |83 00 ff 00  |84 00 ff 00  |85 00 14 0f 1a 00 00 (Timer?)|
 
 The Blocks nummerates the temperatures T1-4 (5?) 81-0x80=1
 
